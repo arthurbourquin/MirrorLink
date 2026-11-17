@@ -268,7 +268,7 @@ def get_pairs_candidates(bm, verts, tree, threshold=1e-4) -> set[tuple[BMVert, B
         if len(candidates[v1]) != 1:
             continue
         v2 = candidates[v1][0]
-        if len(candidates[v2]) == 1 and candidates[v2][0] == v:
+        if len(candidates[v2]) == 1 and candidates[v2][0] == v1:
             left, right = sorted([v1, v2], key=lambda p: p.co.x)
             pairs.add((left, right))
     return pairs

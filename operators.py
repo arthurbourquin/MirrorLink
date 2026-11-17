@@ -320,40 +320,24 @@ def scan_mesh(threshold=1e-4, mode=utils.ENUM.REPORT):
 
     # Analyze and deduce
     def pc(n, tot): return"?%"if tot==0 else"0%"if n==0 else"100%"if n==tot else f"~{100*n/tot:.0f}%"
-    total_len   = len(bm.verts)
-    ignored_len = len(ignored)
-    unsets_len  = len(unsets)
-    pairs_len   = len(pairs)
 
-    broken_pairs_len = len(broken_pairs)
-    mislocated_pairs_len = len(mislocated_pairs)
-
-    centers_len = len (centers)
-    mislocated_centers_len = len(mislocated_centers)
-
-    sane_pair_candidates_len = len(pair_candidates)
-    sane_center_candidates_len = len(center_candidates)
-    unsets_erratics_len = len(unsets_erratics)
-
-    overlapping_len = len(overlapping)
-
-    logs.append(f"{total_len} vertices")
+    logs.append(f"{len(bm.verts)} vertices")
     logs.append("")
-    logs.append(f"{pairs_len} 'Pairs'")
-    logs.append(f"• {mislocated_pairs_len} mislocated")
-    logs.append(f"• {broken_pairs_len} broken")
+    logs.append(f"{len(pairs)} 'Pairs'")
+    logs.append(f"• {len(mislocated_pairs)} mislocated")
+    logs.append(f"• {len(broken_pairs)} broken")
     logs.append("")
-    logs.append(f"{centers_len} 'Center'")
-    logs.append(f"• {mislocated_centers_len} mislocated")
+    logs.append(f"{len(centers)} 'Center'")
+    logs.append(f"• {len(mislocated_centers)} mislocated")
     logs.append("")
-    logs.append(f"{unsets_len} 'Unset'")
-    logs.append(f"• {sane_pair_candidates_len} 'Pair' candidates")
-    logs.append(f"• {sane_center_candidates_len} 'Center' candidates")
-    logs.append(f"• {unsets_erratics_len} erratics")
+    logs.append(f"{len(unsets)} 'Unset'")
+    logs.append(f"• {len(pair_candidates)} 'Pair' candidates")
+    logs.append(f"• {len(center_candidates)} 'Center' candidates")
+    logs.append(f"• {len(unsets_erratics)} erratics")
     logs.append("")
-    logs.append(f"{ignored_len} 'Ignore'")
+    logs.append(f"{len(ignored)} 'Ignore'")
     logs.append("")
-    logs.append(f"{overlapping_len} overlapping vertices in mesh")
+    logs.append(f"{len(overlapping)} overlapping vertices in mesh")
 
 
     # selection
