@@ -282,13 +282,13 @@ def get_bad_pairs(pairs_, ml_layer, threshold=1e-4):
     mislocated_pairs = set()
     for verts in pair_dict.values():
         if len(verts) != 2:
-            broken_pairs.add(verts)
+            broken_pairs.update(verts)
         else:
             v1, v2 = verts
             v = v1.co - mirror(v2.co)
             dst2 = v.x*v.x + v.y*v.y + v.z*v.z
-            if dst2 > threshold* threshold:
-                mislocated_pairs.add(verts)
+            if dst2 > threshold*threshold:
+                mislocated_pairs.update(verts)
     return broken_pairs, mislocated_pairs
 
 

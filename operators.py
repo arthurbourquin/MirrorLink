@@ -360,7 +360,6 @@ def scan_mesh(threshold=1e-4, mode=utils.ENUM.REPORT):
         for v in bm.verts:
             v.select_set(False)
         for v in overlapping | broken_pairs | mislocated_pairs | mislocated_centers:
-            print(v.index)
             v.select_set(True)
         bm.select_flush_mode()
     else:
